@@ -1,9 +1,4 @@
-def do_something():
+from src.main.server.server import app
 
-    variavel = 123
-    print(variavel)
-
-def do_something2():
-
-    minha_variavel = 123
-    print(minha_variavel)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=3000, debug=True)
