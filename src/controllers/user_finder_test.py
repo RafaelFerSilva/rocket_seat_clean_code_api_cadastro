@@ -1,5 +1,6 @@
 import pytest
 from src.models.entities.users import Users
+from src.errors.error_types.http_not_found import HttpNotFoundError
 from .user_finder import UserFinder
 
 
@@ -38,7 +39,7 @@ def test_user_not_find_error():
     user_repository = UserRepositoryMockError()
     user_finder = UserFinder(user_repository)
 
-    with pytest.raises(ValueError, match="No users found for the given person name.") as exc_info:
+    with pytest.raises(HttpNotFoundError, match="No users found for the given person name.") as exc_info:
         assert user_finder.find_by_person_name("Nonexistent User")
 
     assert str(exc_info.value) == "No users found for the given person name."

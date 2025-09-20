@@ -1,5 +1,6 @@
 import pytest
 from src.models.entities.users import Users
+from src.errors.error_types.http_bad_request import HttpBadRequest
 from .user_creator import UserCreator
 
 class UserRepositoryMock: 
@@ -25,7 +26,7 @@ def test_user_registered_return_error():
     user_creator = UserCreator(user_repository)
     user_creator.insert_new_user("Jane Doe", 25, 5.5)
 
-    with pytest.raises(ValueError, match="User already exists") as exc_info:
+    with pytest.raises(HttpBadRequest, match="User already exists") as exc_info:
         assert user_creator.insert_new_user("Jane Doe", 25, 5.5)
 
     assert str(exc_info.value) == "User already exists"
