@@ -13,4 +13,5 @@ class Users(Base):
     height = Column(Float)
 
     def __repr__(self):
-        return f"<Users(id={self.id}, person_name='{self.person_name}', age={self.age}, height={self.height})>"
+        return f"<Users(id={self.id}, person_name='{self.person_name}', \
+            age={self.age}, height={self.height})>"
