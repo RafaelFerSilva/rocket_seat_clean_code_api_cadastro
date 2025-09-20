@@ -1,6 +1,7 @@
 from src.models.repositories.interfaces.users_repository import UsersRepositoryInterface
+from .interfaces.user_finder import UserFinderInterface
 
-class UserFinder:
+class UserFinder(UserFinderInterface):
     def __init__(self, user_repository: UsersRepositoryInterface):
         self.__user_repository = user_repository
 

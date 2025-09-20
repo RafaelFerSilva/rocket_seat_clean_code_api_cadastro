@@ -1,7 +1,8 @@
 from src.models.repositories.interfaces.users_repository import UsersRepositoryInterface
 from src.models.entities.users import Users
+from .interfaces.user_creator import UserCreatorInterface
 
-class UserCreator:
+class UserCreator(UserCreatorInterface):
     def __init__(self, user_repository: UsersRepositoryInterface):
         self.__user_repository = user_repository
 
