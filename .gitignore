@@ -1,3 +1,4 @@
 **/_pycache__
 .pytest_cache
 /venv/
+schema.db
