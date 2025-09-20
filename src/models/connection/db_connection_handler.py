@@ -1,0 +1,25 @@
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+class DbConnectionHandler:
+    def __init__(self):
+        self.__connection_string = "sql:///schema.db"
+        self.__engine = self.__create_database_engine()
+        self.session = None
+
+    def __create_database_engine(self):
+        return create_engine(self.__connection_string)
+    
+    def __enter__(self):
+        session_make = sessionmaker(bind=self.__engine)
+        self.session = session_make()
+        return self
+    
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.session.close()
+
+    # def get_session(self):
+    #     if not self.__session:
+    #         Session = sessionmaker(bind=self.__engine)
+    #         self.__session = Session()
+    #     return self.__session
