@@ -3,5 +3,4 @@ CREATE TABLE users (
     person_name TEXT NOT NULL,
     age INTEGER
     height REAL
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
