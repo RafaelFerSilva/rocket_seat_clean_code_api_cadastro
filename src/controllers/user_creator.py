@@ -13,7 +13,7 @@ class UserCreator(UserCreatorInterface):
 
     def __check_if_user_exists(self, person_name: str) -> None:
         select_users = self.__user_repository.select_user(person_name)
-        if(not select_users or len(select_users) == 0): 
+        if(not select_users or len(select_users) == 0):
             return
 
         raise ValueError("User already exists")

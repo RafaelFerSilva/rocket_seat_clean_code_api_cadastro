@@ -9,7 +9,7 @@ class UserCreatorView:
     def handle_insert_new_user(self, req: HttpRequest) -> HttpResponse:
         try:
             response = self.__user_creator.insert_new_user(
-                person_name=req.body["name"],
+                person_name=req.body["person_name"],
                 age=req.body["age"],
                 height=req.body["height"]
             )

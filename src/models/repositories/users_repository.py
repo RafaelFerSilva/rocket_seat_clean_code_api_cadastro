@@ -15,10 +15,14 @@ class UsersRepository(UsersRepositoryInterface):
             except Exception as e:
                 database.session.rollback()
                 raise e
-    
+
     def select_user(self, person_name: str) -> list[Users]:
         with self.__db_conn_handler as database:
-            users = (database.session.query(Users).filter_by(person_name=person_name).all())
-            if not users:
-                raise ValueError(f"Users with name {person_name} not found.")
+            users = (
+                database.session
+                    .query(Users)
+                    .filter(Users.person_name == person_name)
+                    .all()
+            )
+
             return users
